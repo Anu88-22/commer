@@ -1,0 +1,99 @@
+================================================================================
+                    HOW TO RUN THE E-COMMERCE PROJECT
+================================================================================
+
+METHOD 1: EASIEST WAY (Double-Click)
+-------------------------------------
+1. Double-click: run_quiet.bat
+   OR
+   Double-click: START_SERVER.bat
+
+That's it! The server will start automatically.
+
+
+METHOD 2: Using PowerShell
+----------------------------
+1. Open PowerShell in the project folder
+2. Run these commands:
+
+   .\venv\Scripts\Activate.ps1
+   python manage.py runserver
+
+3. Open browser: http://127.0.0.1:8000/
+
+
+METHOD 3: Using Command Prompt
+-------------------------------
+1. Open Command Prompt in the project folder
+2. Run these commands:
+
+   venv\Scripts\activate
+   python manage.py runserver
+
+3. Open browser: http://127.0.0.1:8000/
+
+
+================================================================================
+                           ACCESS POINTS
+================================================================================
+
+Once server is running, open these URLs in your browser:
+
+✓ Homepage:    http://127.0.0.1:8000/
+✓ Admin Panel: http://127.0.0.1:8000/admin/
+✓ API:         http://127.0.0.1:8000/api/
+
+
+================================================================================
+                        FIRST TIME SETUP (If Needed)
+================================================================================
+
+If you get database errors, run:
+
+1. Activate virtual environment:
+   .\venv\Scripts\Activate.ps1
+
+2. Run migrations:
+   python manage.py migrate
+
+3. Create admin user (optional):
+   python manage.py createsuperuser
+
+4. Start server:
+   python manage.py runserver
+
+
+================================================================================
+                           TROUBLESHOOTING
+================================================================================
+
+Problem: "Module not found"
+Solution: Make sure virtual environment is activated
+          .\venv\Scripts\Activate.ps1
+
+Problem: "Port already in use"
+Solution: Use different port
+          python manage.py runserver 8001
+
+Problem: "No such table"
+Solution: Run migrations
+          python manage.py migrate
+
+Problem: Can't activate virtual environment
+Solution: Run PowerShell as Administrator
+
+
+================================================================================
+                           QUICK SUMMARY
+================================================================================
+
+EASIEST: Double-click run_quiet.bat
+
+MANUAL:  .\venv\Scripts\Activate.ps1
+         python manage.py runserver
+
+BROWSER: http://127.0.0.1:8000/
+
+================================================================================
+
+

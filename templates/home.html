@@ -1,0 +1,81 @@
+{% load static %}
+{% extends "base.html" %}
+
+{% block title %}Home - AI Commerce{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to AI Commerce</h1>
+        <p class="hero-subtitle">Experience the future of shopping with AI-driven dynamic pricing and personalized negotiation</p>
+        <a href="/api/products/" class="btn-primary">Browse Products</a>
+        <a href="/admin/" class="btn-secondary">Admin Panel</a>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Platform Features</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>🤖 AI Dynamic Pricing</h3>
+            <p>Get the best prices powered by machine learning algorithms</p>
+        </div>
+        <div class="feature-card">
+            <h3>💬 Personalized Negotiation</h3>
+            <p>Negotiate prices with our AI-powered negotiation agent</p>
+        </div>
+        <div class="feature-card">
+            <h3>💳 Multiple Payment Methods</h3>
+            <p>Pay with Stripe, PayPal, or Razorpay</p>
+        </div>
+        <div class="feature-card">
+            <h3>📊 Smart Analytics</h3>
+            <p>Track your orders and manage your account</p>
+        </div>
+    </div>
+</section>
+
+{% if featured_products %}
+<section class="featured-products">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+        {% for product in featured_products %}
+        <article class="product-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="no-image">No Image</div>
+            {% endif %}
+            <h3><a href="/products/{{ product.slug }}/">{{ product.name }}</a></h3>
+            <p class="price">${{ product.base_price }}</p>
+            <a href="/products/{{ product.slug }}/" class="btn-small">View Details</a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="quick-links">
+    <h2>Quick Links</h2>
+    <div class="links-grid">
+        <a href="/api/products/" class="link-card">
+            <h3>📦 All Products</h3>
+            <p>Browse our complete catalog</p>
+        </a>
+        <a href="/admin/" class="link-card">
+            <h3>⚙️ Admin Panel</h3>
+            <p>Manage products and orders</p>
+        </a>
+        <a href="/api/" class="link-card">
+            <h3>🔌 API Endpoints</h3>
+            <p>Access REST API</p>
+        </a>
+        <a href="/api/auth/register/" class="link-card">
+            <h3>👤 Create Account</h3>
+            <p>Sign up to start shopping</p>
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+
